@@ -26,6 +26,9 @@ response = requests.get(
     "https://api.themoviedb.org/3/search/tv",
     params={"api_key": secrets["tmdb_api_key"], "query": show_to_label}
     )
+if response.status_code != 200:
+    print(f"TMDB request failed with status {response.status_code}")
+    sys.exit()
 search_data = response.json()
 for number, show in enumerate(search_data["results"], start=1):
     print(f"{number} {show["name"]}, {show["first_air_date"][:4]} {show["vote_count"]}")
@@ -40,6 +43,9 @@ response = requests.get(
     f"https://api.themoviedb.org/3/tv/{show_id}/season/{season_pick}",
     params={"api_key": secrets["tmdb_api_key"]},
 )
+if response.status_code != 200:
+    print(f"TMDB request failed with status {response.status_code}")
+    sys.exit()
 season_data = response.json()
 episodes = {}
 for episode  in season_data["episodes"]:
