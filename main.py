@@ -24,7 +24,7 @@ for file in Path(rip_folder).rglob("*"):
 show_to_label = input("Show name: ")
 response = requests.get(
     "https://api.themoviedb.org/3/search/tv",
-    params={"api_key": secrets["tmdb_api_key"], "query": show_to_label},
+    params={"api_key": secrets["tmdb_api_key"], "query": show_to_label}
     )
 search_data = response.json()
 for number, show in enumerate(search_data["results"], start=1):
@@ -36,4 +36,12 @@ show_name = chosen_show["name"]
 show_id = chosen_show["id"]
 show_year = chosen_show["first_air_date"][:4]
 season_pick = int(input("Which season: "))
-print(show_name, show_id, show_year, season_pick)
+response = requests.get(
+    f"https://api.themoviedb.org/3/tv/{show_id}/season/{season_pick}",
+    params={"api_key": secrets["tmdb_api_key"]},
+)
+season_data = response.json()
+episodes = {}
+for episode  in season_data["episodes"]:
+    episodes[episode["episode_number"]] = episode["name"]
+print(episodes)
